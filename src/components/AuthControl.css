@@ -30,6 +30,7 @@
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     transform 0.1s ease;
+    
 }
 
 .auth-login-btn:focus-visible,
@@ -52,6 +53,10 @@
   background: var(--bg-card);
   border-color: var(--border-color);
   color: var(--text-main);
+}
+
+.auth-login-btn span{
+  margin-left: 2px;
 }
 
 .auth-login-btn:hover {

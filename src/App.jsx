@@ -6,12 +6,13 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import { SearchBar } from './components/SearchBar';
 import { UseGitprofileData } from './hooks/UseGitprofileData.jsx';
 import './App.css';
+import LeaderboardPage from './pages/leaderboardPage.jsx';
 
 
 function App() {
- const API_BASE = import.meta.env.DEV
-  ? 'http://localhost:3001'
-  : 'https://skill-dna-2sqj.onrender.com';
+  const API_BASE = import.meta.env.DEV
+    ? 'http://localhost:3001'
+    : 'https://skill-dna-2sqj.onrender.com';
   const [searchedUser, setSearchedUser] = useState('');
 
   const location = useLocation();
@@ -19,7 +20,7 @@ function App() {
 
   const isHomePage = location.pathname === '/';
 
-  const showSearchBar = !isHomePage 
+  const showSearchBar = !isHomePage
 
   const [searchTrigger, setSearchTrigger] = useState(0);
   const {
@@ -64,6 +65,16 @@ function App() {
             />
           }
         />
+
+        <Route
+          path="/leaderboard"
+          element={
+            <LeaderboardPage apiBase={API_BASE} />
+          }
+
+        />
+
+
 
         <Route
           path="/results"

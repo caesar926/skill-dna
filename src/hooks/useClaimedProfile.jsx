@@ -16,7 +16,7 @@ export function useClaimedProfile(username, apiBase) {
           if (ignore) return
           setResult({
             forUsername: username,
-            claimed:null,
+            claimed: null,
             error: data.error || "Failed to load user data"
           })
           return
@@ -24,19 +24,17 @@ export function useClaimedProfile(username, apiBase) {
 
         const data = await response.json()
         if (ignore) return
-        console.log(data)
-        console.log(data.claimed)
         setResult({
           forUsername: username,
           claimed: data.claimed,
-          error:null
+          error: null
         })
       } catch (err) {
         if (ignore) return
         setResult({
           forUsername: username,
           claimed: null,
-          error: err.message ||'Failed to check profile status',
+          error: err.message || 'Failed to check profile status',
         })
       }
     }
