@@ -17,6 +17,14 @@
   margin-bottom: 10px;
 }
 
+.top-lang {
+  margin-bottom: 4px;
+}
+
+.top-lang .lang-label strong {
+  font-weight: 600;
+}
+
 .chart-wrapper {
   display: flex;
   justify-content: center;

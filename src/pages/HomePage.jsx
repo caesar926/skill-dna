@@ -135,7 +135,7 @@ export function HomePage({ onSearch, apiBase, isLoggedIn }) {
                   </span>
                 <span className="skill-home-card-name">{name}</span>
                 <span className="skill-home-card-kind">GITHUB PROFILE</span>
-                <span className="skill-home-card-bottom"><span>PROOF OF WORK</span><strong>{Number.isFinite(scores[name]) ? Math.round(scores[name]) : '—'}</strong></span>
+                <span className="skill-home-card-bottom"><span>DEV SCORE</span><strong>{Number.isFinite(scores[name]) ? Math.round(scores[name]) : '—'}</strong></span>
               </button>
             ))}
           </div>

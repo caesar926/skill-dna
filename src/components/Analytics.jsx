@@ -6,14 +6,22 @@ export function Analytics({ languageCounts, total }) {
 
   const colors = ['#257bf4', '#2ca750', '#707d93', '#3DDC97'];
  
-  const chartData = Object.entries(languageCounts).map(([name, value]) => ({
-    name,
-    value,
-  }));
+const sorted = Object.entries(languageCounts).sort((a, b) => b[1] - a[1]);
+
+const chartData = sorted.map(([name, value]) => ({ name, value }));
+const topLanguage = sorted[0]?.[0];
 
   return (
     <div className="analytics-card">
       <h3 className="card-title">Technology Footprint</h3>
+
+{topLanguage && (
+  <div className="repo-lang-container top-lang">
+    <span className="lang-label">
+      Top language: {topLanguage}
+    </span>
+  </div>
+)}
      
       <div className="chart-wrapper">
         <PieChart width={220} height={220}>
@@ -41,7 +49,7 @@ export function Analytics({ languageCounts, total }) {
       </div>
 
       <div className="legend-list">
-        {Object.entries(languageCounts).map(([language, count], index) => {
+        {sorted.map(([language, count], index) => {
           const percent = Math.round((count / total) * 100);
           return (
             <div key={language} className="legend-item">

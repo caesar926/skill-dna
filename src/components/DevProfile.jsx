@@ -1,23 +1,53 @@
+import { Link } from 'react-router-dom';
 import './DevProfile.css'
 
-export function DevProfile({ profile }) {
+export function DevProfile({ profile, profileLink }) {
   if (!profile) return null;
+
+  const avatar = (
+    <img
+      src={profile.avatar_url}
+      alt={profile.login}
+      className="profile-avatar"
+    />
+  );
 
   return (
     <div className="profile-card">
       <div className="avatar-wrapper">
-        <img
-          src={profile.avatar_url}
-          alt={profile.login}
-          className="profile-avatar"
-        />
+        {profileLink ? (
+          <Link
+            to={profileLink}
+            className="profile-avatar-link"
+            aria-label={`Open ${profile.login}'s full profile`}
+          >
+            {avatar}
+          </Link>
+        ) : (
+          avatar
+        )}
       </div>
 
-      <h2 className="profile-username">@{profile.login}</h2>
-     
+      <h2 className="profile-username">
+        {profileLink ? (
+          <Link to={profileLink} className="profile-name-link">
+            @{profile.login}
+          </Link>
+        ) : (
+          `@${profile.login}`
+        )}
+      </h2>
+
       <p className="profile-bio">
         {profile.bio || 'Software Developer.'}
       </p>
+
+      {profileLink && (
+        <Link to={profileLink} className="profile-view-btn">
+          View full profile
+         
+        </Link>
+      )}
 
       <div className="profile-meta">
         <h3 className="meta-title">Meta</h3>

@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { DevProfile } from '../components/DevProfile';
 import { Analytics } from '../components/Analytics';
 import { RepoCard } from '../components/RepoCard';
@@ -46,7 +46,10 @@ export function DataPage({
       {profileData && !loading && (
         <main className="dashboard-container">
           <aside className="left-sidebar">
-            <DevProfile profile={profileData} />
+            <DevProfile
+              profile={profileData}
+              profileLink={`/u/${encodeURIComponent(searchedUser)}`}
+            />
           </aside>
 
           <section className="main-content">
@@ -55,10 +58,6 @@ export function DataPage({
                 <h2>Proof-of-Work</h2>
                 <p>Data parsed from an authenticated user profile.</p>
               </div>
-
-              <Link to={`/u/${searchedUser}`} className="view-profile-btn">
-                View Full Profile
-              </Link>
             </header>
 
             <div className="metrics-row">

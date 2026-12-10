@@ -19,8 +19,8 @@ function App() {
   const navigate = useNavigate();
 
   const isHomePage = location.pathname === '/';
-
-  const showSearchBar = !isHomePage
+const isLeaderboard = location.pathname === '/leaderboard';
+const showSearchBar = !isHomePage && !isLeaderboard;
 
   const [searchTrigger, setSearchTrigger] = useState(0);
   const {
@@ -69,7 +69,7 @@ function App() {
         <Route
           path="/leaderboard"
           element={
-            <LeaderboardPage apiBase={API_BASE} />
+            <LeaderboardPage apiBase={API_BASE}  isLoggedIn={isLoggedIn}/>
           }
 
         />

@@ -22,8 +22,47 @@
   font-size: inherit;
 }
 
-.search-header>.auth-control {
+.search-header-actions {
+  display: flex;
+  align-items: center;
   justify-self: end;
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.search-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.search-header-link svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.search-header-link:hover {
+  color: var(--text-main);
+}
+
+.search-header-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Pages with their own search box (home, leaderboard): logo on the left,
+   leaderboard link and login on the right. Higher specificity than the
+   responsive grid rules below, so it holds at every width. */
+.search-header.no-search {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
 }
 
 /* ---------- Search ---------- */
@@ -116,6 +155,23 @@
   .search-header-submit {
     width: 32px;
   }
+
+  /* phones: the leaderboard link becomes a square icon button */
+  .search-header-link {
+    justify-content: center;
+    width: clamp(32px, 6vw, 40px);
+    height: clamp(32px, 6vw, 40px);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+
+  .search-header-link:hover {
+    border-color: var(--color-primary);
+  }
+
+  .search-header-link-text {
+    display: none;
+  }
 }
 
 @media (max-width: 400px) {
@@ -128,7 +184,8 @@
 
   .search-header-input,
   .search-header-submit,
-  .search-header-icon {
+  .search-header-icon,
+  .search-header-link {
     transition: none;
   }
 }
