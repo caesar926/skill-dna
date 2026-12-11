@@ -1,13 +1,15 @@
 import { useClaimProfile } from '../hooks/useClaimProfile';
+import useLoginUrl from '../hooks/useLoginUrl';
 import './AuthControl.css';
 
 export function AuthControl({ apiBase, authToken }) {
   const { claimStatus, errorMessage, claimProfile } = useClaimProfile(apiBase);
 
+  const loginUrl = useLoginUrl(apiBase)
   if (!authToken) {
     return (
       <div className="auth-control">
-        <a href={`${apiBase}/auth/login`} className="auth-login-btn">
+        <a href={loginUrl} className="auth-login-btn">
           Login <span> with GitHub</span>
         </a>
       </div>

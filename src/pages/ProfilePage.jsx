@@ -10,6 +10,7 @@ import { useSuggestions } from '../hooks/useSuggestions'
 import { useAuthToken } from '../hooks/useAuthToken'
 import { useClaimedProfile } from '../hooks/useClaimedProfile'
 import { generateShareCard } from '../utils/shareCard'
+import {useLoginUrl} from '../hooks/useLoginUrl'
 
 export function ProfilePage({ apiBase }) {
   const { username } = useParams()
@@ -22,6 +23,7 @@ export function ProfilePage({ apiBase }) {
   const [copied, setCopied] = useState(false)
   const [generatingCard, setGeneratingCard] = useState(false)
   const cardRef = useRef(null)
+  const loginUrl = useLoginUrl(apiBase)
 
   if (checkingAuth || claimedLoading) {
     return <Skeleton />
@@ -44,7 +46,7 @@ export function ProfilePage({ apiBase }) {
       <div className="login-required-card">
         <h3>Login required</h3>
         <p>You need to log in with GitHub to view developer profiles.</p>
-        <a href={`${apiBase}/auth/login`} className="github-login-btn">
+        <a href={loginUrl} className="github-login-btn">
           Login with GitHub
         </a>
       </div>
