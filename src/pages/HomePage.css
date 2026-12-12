@@ -1,46 +1,10 @@
 .skill-home {
   min-height: 100vh;
+  padding-top: 80px;
   overflow: hidden;
   background: var(--bg-main);
   color: var(--text-main);
   font-family: Manrope, sans-serif;
-}
-
-.skill-home-header {
-  height: 88px;
-  max-width: 1440px;
-  margin: auto;
-  padding: 0 clamp(22px, 5vw, 80px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.skill-home-brand {
-  display: inline-flex;
-  align-items: center;
-  color: var(--text-main);
-  text-decoration: none;
-  font: 700 21px Sora, sans-serif;
-}
-
-.skill-home-auth .right {
-  width: auto;
-}
-
-.skill-home-auth .github-login-btn {
-  position: static;
-  padding: 11px 16px;
-  background: var(--bg-card);
-  color: var(--text-main);
-  font: 700 12px Manrope, sans-serif;
-  border-radius: 6px;
-}
-
-.skill-home-auth .github-login-btn:hover {
-  background: var(--bg-input);
-  border-color: var(--text-muted);
 }
 
 .skill-home-hero {
@@ -237,8 +201,7 @@
 }
 
 .skill-home-card:focus-visible,
-.skill-home-search button:focus-visible,
-.skill-home-auth a:focus-visible {
+.skill-home-search button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -298,17 +261,8 @@
 }
 
 @media (max-width: 600px) {
-  .skill-home-header {
-    height: 72px;
-  }
-
-  .skill-home-brand {
-    font-size: 17px;
-  }
-
-  .skill-home-auth .github-login-btn {
-    padding: 9px 10px;
-    font-size: 11px;
+  .skill-home {
+    padding-top: 64px;
   }
 
   .skill-home-hero {

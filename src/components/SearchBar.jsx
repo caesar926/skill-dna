@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthControl } from '../components/AuthControl';
 import './SearchBar.css';
 
-export function SearchBar({ onSearch, authToken, apiBase, hideSearch = false }) {
+export function SearchBar({ onSearch, apiBase, hideSearch = false }) {
   const [userName, setUserName] = useState('');
 
   const handleSubmit = (event) => {
@@ -77,7 +77,7 @@ export function SearchBar({ onSearch, authToken, apiBase, hideSearch = false }) 
           </svg>
           <span className="search-header-link-text">Leaderboard</span>
         </Link>
-        <AuthControl apiBase={apiBase} authToken={authToken} />
+        <AuthControl apiBase={apiBase} />
       </div>
     </header>
   );

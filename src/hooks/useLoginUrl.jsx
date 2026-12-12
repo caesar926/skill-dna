@@ -1,7 +1,6 @@
 import { useLocation } from "react-router-dom"
 export function useLoginUrl(apiBase) {
   const location = useLocation()
-
   
   const currentPath =
     location.pathname === "/results"

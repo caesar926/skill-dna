@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AuthControl } from '../components/AuthControl';
 
 import './HomePage.css';
 
@@ -13,7 +12,7 @@ const developers = [
   'yyx990803'
 ];
 
-export function HomePage({ onSearch, apiBase, isLoggedIn }) {
+export function HomePage({ onSearch, apiBase }) {
   const [userName, setUserName] = useState('');
   const [scores, setScores] = useState({});
 
@@ -44,34 +43,7 @@ export function HomePage({ onSearch, apiBase, isLoggedIn }) {
 
   return (
     <main className="skill-home">
-      <header className="skill-home-header">
-        <a 
-        className="skill-home-brand" 
-        href="/" 
-        aria-label="SkillDNA home">
-        <span className= "sd-logo">
-          <span className="sd-mark" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-
-        
-        </span>
-          </a>
-        <div className="skill-home-auth">
-          <AuthControl 
-          apiBase={apiBase} 
-          authToken={isLoggedIn} />
-        </div>
-      </header>
-      <section className="skill-home-hero" aria-labelledby="home-title">
+      <section className="skill-home-hero" aria-label="Search a developer">
         <div className="skill-home-hero-inner">
 
         <span className='sd-logo'>

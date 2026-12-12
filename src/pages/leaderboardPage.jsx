@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 
-import { SiteHeader } from "../components/SiteHeader"
 import { useLeaderboard } from "../hooks/useLeaderboard"
 import { useRankLookup } from "../hooks/useRankLookup"
 import "./leaderboardPage.css"
@@ -108,7 +107,7 @@ function ResultCard({ username, rank, score, claimed }) {
   )
 }
 
-export default function LeaderboardPage({ apiBase, isLoggedIn }) {
+export default function LeaderboardPage({ apiBase }) {
   const [input, setInput] = useState("")
   const [submitted, setSubmitted] = useState(null)
   const [validationError, setValidationError] = useState(null)
@@ -160,8 +159,6 @@ export default function LeaderboardPage({ apiBase, isLoggedIn }) {
 
   return (
     <main className="skill-home lb-page">
-      <SiteHeader apiBase={apiBase} isLoggedIn={isLoggedIn} />
-
       <section className="lb-hero" aria-labelledby="lb-title">
         <div className="lb-hero-inner">
           {total !== null && (

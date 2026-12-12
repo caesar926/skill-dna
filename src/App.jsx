@@ -19,12 +19,12 @@ function App() {
   const navigate = useNavigate();
 
   const isHomePage = location.pathname === '/';
-const isLeaderboard = location.pathname === '/leaderboard';
-const showSearchBar = !isHomePage && !isLeaderboard;
+  const isLeaderboard = location.pathname === '/leaderboard';
+
+  const hideHeaderSearch = isHomePage || isLeaderboard;
 
   const [searchTrigger, setSearchTrigger] = useState(0);
   const {
-    isLoggedIn,
     profileData,
     pinnedRepos,
     loading,
@@ -45,13 +45,11 @@ const showSearchBar = !isHomePage && !isLeaderboard;
   return (
     <div className="App">
 
-      {showSearchBar && (
-        <SearchBar
-          onSearch={handleSearch}
-          authToken={isLoggedIn}
-          apiBase={API_BASE}
-        />
-      )}
+      <SearchBar
+        onSearch={handleSearch}
+        apiBase={API_BASE}
+        hideSearch={hideHeaderSearch}
+      />
 
       <Routes>
 
@@ -60,7 +58,6 @@ const showSearchBar = !isHomePage && !isLeaderboard;
           element={
             <HomePage
               onSearch={handleSearch}
-              isLoggedIn={isLoggedIn}
               apiBase={API_BASE}
             />
           }
@@ -69,12 +66,9 @@ const showSearchBar = !isHomePage && !isLeaderboard;
         <Route
           path="/leaderboard"
           element={
-            <LeaderboardPage apiBase={API_BASE}  isLoggedIn={isLoggedIn}/>
+            <LeaderboardPage apiBase={API_BASE} />
           }
-
         />
-
-
 
         <Route
           path="/results"
