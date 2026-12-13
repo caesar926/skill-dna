@@ -74,6 +74,7 @@ function App() {
           path="/results"
           element={
             <DataPage
+              apiBase={API_BASE}
               searchedUser={searchedUser}
               onSearch={handleSearch}
               loading={loading}

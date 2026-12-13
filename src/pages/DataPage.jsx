@@ -16,6 +16,7 @@ export function DataPage({
   languageCounts,
   pinnedRepos,
   contributionData,
+  apiBase,
 }) {
   const analysisMessage = useAnalysisMessages(loading);
 
@@ -49,6 +50,8 @@ export function DataPage({
             <DevProfile
               profile={profileData}
               profileLink={`/u/${encodeURIComponent(searchedUser)}`}
+              apiBase={apiBase}
+              showRank={true}
             />
           </aside>
 

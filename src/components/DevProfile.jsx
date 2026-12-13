@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import './DevProfile.css'
-
-export function DevProfile({ profile, profileLink }) {
+import { RankChip } from './RankChip';
+export function DevProfile({ profile, profileLink, apiBase, showRank= false }) {
   if (!profile) return null;
 
   const avatar = (
@@ -37,6 +37,10 @@ export function DevProfile({ profile, profileLink }) {
           `@${profile.login}`
         )}
       </h2>
+       {showRank &&(
+         <RankChip username={profile.login} apiBase={apiBase} />
+       )}
+     
 
       <p className="profile-bio">
         {profile.bio || 'Software Developer.'}
