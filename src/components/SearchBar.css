@@ -34,33 +34,53 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-body);
-  font-size: 14px;
+  height: 40px;
+  padding: 0 16px 0 13px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: .01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color .2s ease, border-color .2s ease,
+    background-color .2s ease, transform .1s ease;
 }
 
 .search-header-link svg {
   width: 18px;
   height: 18px;
   flex: none;
+  color: #e3b341;
+  transition: transform .2s ease;
 }
 
 .search-header-link:hover {
-  color: var(--text-main);
+  border-color: var(--color-primary);
+  background: var(--bg-card);
+}
+
+.search-header-link:hover svg {
+  transform: translateY(-1px) rotate(-6deg);
+}
+
+.search-header-link:active {
+  transform: scale(.97);
 }
 
 .search-header-link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* Pages with their own search box (home, leaderboard): logo on the left,
-   leaderboard link and login on the right. Higher specificity than the
-   responsive grid rules below, so it holds at every width. */
+/* current page (see NavLink below) */
+.search-header-link.is-active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .search-header.no-search {
   grid-template-columns: auto auto;
   justify-content: space-between;
@@ -157,7 +177,6 @@
     width: 32px;
   }
 
-  /* phones: the leaderboard link becomes a square icon button */
   .search-header-link {
     justify-content: center;
     width: clamp(32px, 6vw, 40px);
@@ -171,12 +190,6 @@
   }
 
   .search-header-link-text {
-    display: none;
-  }
-}
-
-@media (max-width: 400px) {
-  .search-header .sd-word {
     display: none;
   }
 }

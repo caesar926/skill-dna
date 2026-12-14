@@ -59,7 +59,7 @@
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid rgba(46, 160, 67, 0.5);
+  
   border-radius: 5px;
   color: var(--color-primary);
   font-size: 12px;
@@ -73,11 +73,6 @@
 .rank-chip strong {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-}
-
-.rank-chip:hover {
-  background: rgba(46, 160, 67, 0.2);
-  border-color: var(--color-primary);
 }
 
 .rank-chip:focus-visible {

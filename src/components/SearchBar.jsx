@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { AuthControl } from '../components/AuthControl';
 import './SearchBar.css';
 
@@ -53,12 +53,12 @@ export function SearchBar({ onSearch, apiBase, hideSearch = false }) {
       )}
 
       <div className="search-header-actions">
-        <Link
-          to="/leaderboard"
-          className="search-header-link"
-          aria-label="Leaderboard"
-          title="Leaderboard"
-        >
+     <NavLink
+  to="/leaderboard"
+  className={({ isActive }) => `search-header-link${isActive ? ' is-active' : ''}`}
+  aria-label="Leaderboard"
+  title="Leaderboard"
+>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -76,7 +76,7 @@ export function SearchBar({ onSearch, apiBase, hideSearch = false }) {
             <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
           </svg>
           <span className="search-header-link-text">Leaderboard</span>
-        </Link>
+        </NavLink>
         <AuthControl apiBase={apiBase} />
       </div>
     </header>

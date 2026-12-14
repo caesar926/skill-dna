@@ -47,19 +47,8 @@ export function HomePage({ onSearch, apiBase }) {
         <div className="skill-home-hero-inner">
 
         <span className='sd-logo'>
-          <span className='sd-mark' aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-
-          <span className='sd-word'>Skill<b>DNA</b></span>
+         <div></div>
+          <span className='sd-word'> Skill<b>DNA</b></span>
         </span>
 
           <form 

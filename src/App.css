@@ -232,7 +232,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: 100%;
+  max-width: 760px;
   margin-bottom: 24px;
 }
 
@@ -459,6 +459,8 @@ body {
 }
 
 /* Share */
+
+
 .share-btn {
   display: inline-flex;
   align-items: center;
@@ -492,6 +494,7 @@ body {
 
 .player-scorecard-topline {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 17px 24px;
@@ -499,6 +502,62 @@ body {
   color: var(--text-muted);
   font-size: 10px;
   font-weight: 700;
+}
+
+.scorecard-topline-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scorecard-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scorecard-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background-color .2s, transform .1s;
+}
+
+.scorecard-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.scorecard-icon-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.scorecard-icon-btn:active:not(:disabled) {
+  transform: scale(.94);
+}
+
+.scorecard-icon-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.scorecard-icon-btn.is-done {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.scorecard-icon-btn.is-busy {
+  opacity: .6;
+  cursor: progress;
 }
 
 .player-scorecard-identity {
@@ -627,7 +686,6 @@ body {
   }
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .dashboard-container {
     grid-template-columns: 1fr;
@@ -668,7 +726,12 @@ body {
   .player-scorecard-topline {
     padding: 14px 16px;
     font-size: 9px;
+    gap: 8px;
   }
+
+  .scorecard-icon-btn { width: 28px; height: 28px; }
+.scorecard-icon-btn svg { width: 14px; height: 14px; }
+
   .player-scorecard-identity {
     padding: 22px 18px;
     gap: 10px;
