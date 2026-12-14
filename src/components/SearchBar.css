@@ -75,7 +75,6 @@
   outline-offset: 3px;
 }
 
-/* current page (see NavLink below) */
 .search-header-link.is-active {
   border-color: var(--color-primary);
   color: var(--color-primary);
@@ -165,6 +164,10 @@
   .search-header {
     gap: 8px;
     height: 64px;
+  }
+
+  .sd-word{
+    display: none;
   }
 
   .search-header-input {
