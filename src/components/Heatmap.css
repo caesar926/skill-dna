@@ -60,3 +60,60 @@
 .heatmap-day[data-level="2"] { background-color: #006d32; }
 .heatmap-day[data-level="3"] { background-color: #26a641; }
 .heatmap-day[data-level="4"] { background-color: #39d353; }
+
+.heatmap-streaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.streak-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.streak-stat svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.streak-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.streak-text span {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.streak-text strong {
+  color: var(--text-main);
+  font: 700 16px Sora, sans-serif;
+}
+
+.streak-stat.is-active {
+  border-color: var(--color-streak);
+}
+
+.streak-stat.is-active svg,
+.streak-stat.is-active strong {
+  color: var(--color-streak);
+}
+
+@media (max-width: 600px) {
+  .heatmap-streaks { gap: 8px; }
+  .streak-stat { flex: 1; padding: 9px 12px; }
+}

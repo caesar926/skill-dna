@@ -190,7 +190,6 @@ export function ProfilePage({ apiBase }) {
           }
           <section className="player-scorecard" aria-label="Proof of work scorecard" ref={cardRef}>
             <div className="player-scorecard-topline">
-              <span>SKILLDNA / PROOF OF WORK</span>
 
               <div className="scorecard-topline-right">
                 <span>DEVELOPER CARD</span>
