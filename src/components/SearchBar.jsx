@@ -1,32 +1,26 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AuthControl } from '../components/AuthControl';
+import {LogoMark} from '../components/LogoMark'
 import './SearchBar.css';
 
 export function SearchBar({ onSearch, apiBase, hideSearch = false }) {
   const [userName, setUserName] = useState('');
 
   const handleSubmit = (event) => {
-    event.preventDefault();
-    const name = userName.trim();
-    if (name) onSearch(name);
-  };
+  event.preventDefault();
+  const name = userName.trim();
+  if (!name) return;
+  document.activeElement?.blur(); 
+  window.scrollTo({ top: 0 });
+  onSearch(name);
+};
 
   return (
     <header className={`search-header${hideSearch ? ' no-search' : ''}`}>
 
       <Link to="/" className="sd-logo" aria-label="Skill DNA home">
-        <span className="sd-mark" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
+       <LogoMark/>
 
         <span className="sd-word">Skill<b>DNA</b></span>
       </Link>

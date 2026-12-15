@@ -7,6 +7,10 @@
   font-family: Manrope, sans-serif;
 }
 
+.home-header b{
+ color: var(--color-primary);
+}
+
 .skill-home-hero {
   min-height: 330px;
   display: flex;

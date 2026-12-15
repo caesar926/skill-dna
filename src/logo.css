@@ -17,32 +17,15 @@
 
 .sd-mark {
   display: inline-flex;
-  align-items: center;
-  gap: 0.18em;
+  width: 1.6em;
   height: 1.6em;
 }
 
-.sd-mark i {
-  width: 0.2em;
-  height: var(--h);
-  border-radius: 999px;
-  background: var(--color-primary);
+.sd-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.sd-mark i:nth-child(even) {
-  background: var(--color-primary-hover);
-  opacity: 0.8;
-}
-
-.sd-mark i:nth-child(1),
-.sd-mark i:nth-child(5),
-.sd-mark i:nth-child(9) { --h: 30%; }
-.sd-mark i:nth-child(2),
-.sd-mark i:nth-child(4),
-.sd-mark i:nth-child(6),
-.sd-mark i:nth-child(8) { --h: 65%; }
-.sd-mark i:nth-child(3),
-.sd-mark i:nth-child(7) { --h: 100%; }
 
 .sd-word b {
   margin-left: 0.25em;

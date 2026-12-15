@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { HomePage } from './pages/HomePage.jsx';
 import { DataPage } from './pages/DataPage.jsx';
@@ -41,6 +41,14 @@ function App() {
       navigate('/results');
     }
   };
+
+   useEffect(() => {
+  window.scrollTo(0, 0);
+}, [location.pathname]); 
+
+useEffect(() => {
+  if (loading) window.scrollTo(0, 0); 
+}, [loading]);
 
   return (
     <div className="App">

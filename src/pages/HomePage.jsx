@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import './HomePage.css';
-
+import {LogoMark} from '../components/LogoMark'
 const developers = [
   'caesar926', 
   'torvalds', 
@@ -47,8 +47,8 @@ export function HomePage({ onSearch, apiBase }) {
         <div className="skill-home-hero-inner">
 
         <span className='sd-logo'>
-         <div></div>
-          <span className='sd-word'> Skill<b>DNA</b></span>
+         <LogoMark/>
+          <span className='home-header'> Skill<b>DNA</b></span>
         </span>
 
           <form 

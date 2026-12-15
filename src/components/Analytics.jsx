@@ -1,15 +1,15 @@
 import { PieChart, Pie, Cell, Tooltip } from 'recharts';
 import './Analytics.css';
-
+import {getLanguageColor} from '../utils/languageColors'
 export function Analytics({ languageCounts, total }) {
   if (!total) return null;
 
-  const colors = ['#257bf4', '#2ca750', '#707d93', '#3DDC97'];
- 
+
 const sorted = Object.entries(languageCounts).sort((a, b) => b[1] - a[1]);
 
 const chartData = sorted.map(([name, value]) => ({ name, value }));
 const topLanguage = sorted[0]?.[0];
+const topColor = getLanguageColor(topLanguage);
 
   return (
     <div className="analytics-card">
@@ -17,8 +17,9 @@ const topLanguage = sorted[0]?.[0];
 
 {topLanguage && (
   <div className="repo-lang-container top-lang">
+    <span className="lang-dot" style={{ backgroundColor: topColor }}></span>
     <span className="lang-label">
-      Top language: {topLanguage}
+      Top language: <strong style={{ color: topColor }}>{topLanguage}</strong>
     </span>
   </div>
 )}
@@ -33,8 +34,8 @@ const topLanguage = sorted[0]?.[0];
             outerRadius={85}
             paddingAngle={2}
           >
-            {chartData.map((entry, index) => (
-              <Cell key={entry.name} fill={colors[index % colors.length]} />
+            {chartData.map((entry) => (
+              <Cell key={entry.name} fill={getLanguageColor(entry.name)}/>
             ))}
           </Pie>
           <Tooltip
@@ -49,14 +50,14 @@ const topLanguage = sorted[0]?.[0];
       </div>
 
       <div className="legend-list">
-        {sorted.map(([language, count], index) => {
+        {sorted.map(([language, count]) => {
           const percent = Math.round((count / total) * 100);
           return (
             <div key={language} className="legend-item">
               <div className="legend-left">
                 <span
                   className="legend-indicator"
-                  style={{ backgroundColor: colors[index % colors.length] }}
+                  style={{ backgroundColor: getLanguageColor(language) }}
                 ></span>
                 <span className="legend-name">{language}</span>
               </div>
